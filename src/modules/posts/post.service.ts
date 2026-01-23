@@ -8,9 +8,7 @@ const createPost =async (data:Omit<Post,"id"|"createAt"|"updateAt"|"authorid">,u
         authorid:userid
         }
     })
-
     return result
-
 }
 export const postService = {
     createPost

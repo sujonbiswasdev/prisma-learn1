@@ -1,4 +1,7 @@
 
+import { Post } from "../../../generated/prisma/client";
+import { CommentStatus, PostStatus } from "../../../generated/prisma/enums";
+import { PostWhereInput } from "../../../generated/prisma/models";
 import { prisma } from "../../../lib/prisma";
 
 const createPost =async (data:Omit<Post,"id"|"createAt"|"updateAt"|"authorid">,userid:string)=>{
@@ -252,7 +255,7 @@ const getStats = async () => {
     return await prisma.$transaction(async (tx) => {
         const [totalPosts, publlishedPosts, draftPosts, archivedPosts, totalComments, approvedComment, totalUsers, adminCount, userCount, totalViews] =
             await Promise.all([
-                await tx.Post.count(),
+                await tx.post.count(),
                 await tx.post.count({ where: { status: PostStatus.PUBLISHED } }),
                 await tx.post.count({ where: { status: PostStatus.DRAFT } }),
                 await tx.post.count({ where: { status: PostStatus.ARCHIVED } }),

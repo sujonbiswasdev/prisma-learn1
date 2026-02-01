@@ -4,6 +4,7 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from './lib/auth';
 import cors from 'cors'
 import { commentRouter } from './modules/comments/comment.router';
+import errorHandler from './middleware/globalErrorHandler';
 const app:Application = express()
 
 // middleware
@@ -18,5 +19,7 @@ app.all('/api/auth/*splat', toNodeHandler(auth));
 
 app.use("/posts",postRouter.router)
 app.use("/comments",commentRouter.router)
+
+app.use(errorHandler)
 
 export default app

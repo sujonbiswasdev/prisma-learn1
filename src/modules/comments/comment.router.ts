@@ -2,7 +2,10 @@ import express from 'express'
 import { CommentController } from './comment.controller'
 import { auth, UserRole } from '../../middleware/auth'
 const router =express.Router()
-router.get("/",CommentController.getCommentById)
+router.get(
+    "/:commentId",
+    CommentController.getCommentById
+)
 
 router.post(
     "/",
@@ -10,6 +13,28 @@ router.post(
     CommentController.createComment
 )
 
+router.get(
+    "/author/:authorId",
+    CommentController.getCommentsByAuthor
+)
+
+router.delete(
+    "/:commentId",
+    auth(UserRole.USER, UserRole.ADMIN),
+    CommentController.deleteComment
+)
+
+router.patch(
+    "/:commentId",
+    auth(UserRole.USER, UserRole.ADMIN),
+    CommentController.updateComment
+)
+
+router.patch(
+    "/:commentId/moderate",
+    auth(UserRole.ADMIN),
+    CommentController.moderateComment
+)
 
 export const commentRouter={
     router
